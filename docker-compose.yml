@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Uncomment to use Postgres instead of the default SQLite store:
+      # DB_DRIVER: postgres
+      # DATABASE_URL: postgres://tracker:tracker@db:5432/tracker
+    volumes:
+      - api-data:/app/data
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: tracker
+      POSTGRES_DB: tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  api-data:
+  pg-data:
